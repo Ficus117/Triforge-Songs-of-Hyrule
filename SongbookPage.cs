@@ -16,6 +16,7 @@ internal sealed class SongbookPage : InventoryPage
     // before the game reads it.
     public override void Update(Buttons pressed, Buttons held)
     {
+        Keys.Follow(held);
         if ((held & Buttons.Start) == 0 || Game.Memory.overworld_map_state != MenuWaits) return;
         Game.Memory.overworld_map_state = MenuCloses;
         Game.Memory.sound_effect_2 = 18;    // the menu's own sound
