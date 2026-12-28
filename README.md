@@ -10,7 +10,7 @@ It has eight songs, the characters who teach them, and a Songbook that keeps the
 ## Install
 
 Get it from the Browse page of the Triforge launcher and tick it in your profile. The package is also here:
-[`SongsOfHyrule-1.0.0.tfmod`](download/SongsOfHyrule-1.0.0.tfmod). It is made for Triforge's modding API 14.13, which can go back in time.
+[`SongsOfHyrule-1.0.1.tfmod`](download/SongsOfHyrule-1.0.1.tfmod). It is made for the modding API of Triforge 1.0.7 (14.19).
 
 ## Play
 

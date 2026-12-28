@@ -48,11 +48,11 @@ internal static class Pitch
 
     /// <summary>What lowers (L) or raises (R) a note, as the player reads it.</summary>
     public static string Name(Buttons bend) =>
-        Game.Controls.ByTouch ? bend.ToString() : Chosen(bend, Keys.ByKeyboard)?.Name ?? Keys.Name(bend);
+        Game.Controls.ByTouch ? bend.ToString() : Keys.Called(Chosen(bend, Keys.ByKeyboard)) ?? Keys.Name(bend);
 
-    /// <summary>The same at a note's corner: the player's own choice if it is short enough and no note's letter, else the console's L or R, which do it too.</summary>
+    /// <summary>The same at a note's corner, if it is short enough and no note's letter; else the console's L or R.</summary>
     public static string Mark(Buttons bend) =>
-        !Game.Controls.ByTouch && Chosen(bend, Keys.ByKeyboard)?.Name is { Length: <= 2 } own and not ("A" or "B" or "X" or "Y") ? own : bend.ToString();
+        !Game.Controls.ByTouch && Name(bend) is { Length: <= 2 } own and not ("A" or "B" or "X" or "Y") ? own : bend.ToString();
 
     private static ControlInput Usual(Buttons button, bool keyboard) => keyboard ? Game.Controls.Keyboard(button) : Game.Controls.Controller(button);
 

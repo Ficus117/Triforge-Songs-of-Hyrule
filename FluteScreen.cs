@@ -61,7 +61,7 @@ internal sealed class FluteScreen(FluteSound sound, Action<Song> closed, Song le
         var held = Pitch.Held;
         var pressed = held & ~_before;
         _before = held;
-        Keys.Follow(input, held);
+        Keys.Follow(held);
 
         sound.Update(seconds, (held & _sounding) != 0);
         // Back with none of the game's buttons: Escape, or the menu's button of a touch screen (B is a note here)

@@ -7,7 +7,7 @@ public sealed class SongsOfHyruleMod : Mod
 {
     public override string Id => "SongsOfHyrule";
     public override string Name => "Songs of Hyrule";
-    public override Version Version => new(1, 0, 0);
+    public override Version Version => new(1, 0, 1);
     public override string Author => "Ficus117";
     public override string Description =>
         "Play the flute yourself: eight buttons are eight notes, and a song you know has its own effect.\n" +

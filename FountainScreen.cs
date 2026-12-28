@@ -36,7 +36,7 @@ internal sealed class FountainScreen(IReadOnlyList<Fountains.Fountain> fountains
         var held = Game.Controls.Held;
         var pressed = held & ~_before;
         _before = held;
-        Keys.Follow(input, held);
+        Keys.Follow(held);
         int step = ((pressed & On) != 0 ? 1 : 0) - ((pressed & Back) != 0 ? 1 : 0);
         if (step != 0) Move((_at + step + fountains.Count) % fountains.Count);
         bool choose = (pressed & Choose) != 0;
