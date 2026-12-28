@@ -1,0 +1,10 @@
+{
+  "license": "MIT",
+  "tags": [
+    "flute",
+    "music",
+    "items",
+    "songs"
+  ],
+  "changes": "1.0.0: the first version, with eight songs, their teachers and the Songbook. It needs Triforge 1.0.7 or newer."
+}
