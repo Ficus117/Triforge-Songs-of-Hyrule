@@ -1,0 +1,6 @@
+Songs of Hyrule holds work by others:
+
+The ocarina in Link's hands, the notes that rise from it, and how they move (Performance.cs)
+  Author:  Beardmo
+  Source:  ocarina-playing-animation.md, written and given by its author for this mod
+  License: to be confirmed with the author before the mod is published

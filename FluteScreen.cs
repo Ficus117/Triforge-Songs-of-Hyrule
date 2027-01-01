@@ -7,9 +7,9 @@ using Buttons = Triforge.Api.Buttons;
 namespace SongsOfHyrule;
 
 /// <summary>
-/// The flute in play, over the game, which waits: the eight buttons are its notes. The last six notes of a known song end it;
-/// its passage plays, and <paramref name="closed"/> then gets the song (null: the player put the flute away). With a
-/// <paramref name="lesson"/> it shows and plays that song instead, as its teacher does.
+/// The flute in play, over the game, which waits: the eight buttons are its notes. The last six notes of a known song end it,
+/// and <paramref name="closed"/> then gets the song, for Link to play (null: the player put the flute away). With a
+/// <paramref name="lesson"/> it shows that song and plays its passage instead, as its teacher does.
 /// </summary>
 internal sealed class FluteScreen(FluteSound sound, Action<Song> closed, Song lesson = null) : ModHdScreen
 {
@@ -20,7 +20,7 @@ internal sealed class FluteScreen(FluteSound sound, Action<Song> closed, Song le
     private const double AfterObstacle = 2.2;    // and the words that say why it doesn't
     private const double Together = 0.15;    // L or R this long after the note still bends it: two fingers are never quite at once
     private const double BeforeAnswer = 0.6;    // the notes still being played answer nothing
-    private const double BeforePassage = 0.7, AfterPassage = 0.4;
+    private const double BeforePassage = 0.6, AfterPassage = 0.4;
 
     private readonly List<Played> _notes = new();
     private Buttons _before = (Buttons)~0, _sounding;    // (what opened the screen is no note)
@@ -92,6 +92,7 @@ internal sealed class FluteScreen(FluteSound sound, Action<Song> closed, Song le
         sound.Play(_notes[^1]);
         _song = Songs.Heard(_notes);
         if (_song == null) return false;
+        _book = false;
         _songAt = Age;
         _obstacle = _song.WhyNot;
         return true;
@@ -115,13 +116,19 @@ internal sealed class FluteScreen(FluteSound sound, Action<Song> closed, Song le
         }
     }
 
-    // The song is there: its name, then its passage where it has one and Link has the magic for it.
+    // The song is there: its name, and then Link plays it, where it has a passage and he has the magic for it (Performance).
+    // A teacher's is heard here, with its notes to look at.
     private void PlaySong(bool skip)
     {
         double since = Age - _songAt;
         if (!HasPassage)
         {
             if (skip || since >= (_obstacle == null ? AfterSong : AfterObstacle)) Close();
+            return;
+        }
+        if (lesson == null)
+        {
+            if (skip || since >= BeforePassage) Close();
             return;
         }
         if (!_passage && since >= BeforePassage)
@@ -160,7 +167,7 @@ internal sealed class FluteScreen(FluteSound sound, Action<Song> closed, Song le
         DrawKeys(p, new Rectangle(box.X + (int)(30 * s), box.Y + (int)(216 * s), width - (int)(60 * s), 0), s);
 
         var hints = IsAsking ? new[] { (Keys.Name(Buttons.A), "Yes, all of them"), (Keys.Name(Buttons.B), "No") }
-            : HasPassage ? new[] { (Keys.Name(Buttons.Start), "Skip") }
+            : lesson != null ? new[] { (Keys.Name(Buttons.Start), "Skip") } : _song != null ? Array.Empty<(string, string)>()
             : new[]
             {
                 (Keys.Name(Buttons.Start), "Put away"), (Keys.Name(Buttons.Select), _book ? "Close the songbook" : "Songbook"),
