@@ -6,5 +6,5 @@
     "items",
     "songs"
   ],
-  "changes": "1.0.1: with a controller, the flute and the Songbook show the notes on the controller's own buttons, the ones you have bound to them, also after you change them with Keybind Manager. It needs Triforge 1.0.7 or newer."
+  "changes": "1.1.0: once you have played a song, the flute screen and the Songbook close, and Link plays it on his ocarina before it does its work. Start skips it. The ocarina is drawn by Beardmo. It needs Triforge 1.0.7 or newer."
 }

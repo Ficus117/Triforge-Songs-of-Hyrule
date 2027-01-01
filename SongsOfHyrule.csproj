@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="Content\**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="CREDITS.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Import Project="Triforge.Mod.targets" />
 </Project>

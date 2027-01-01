@@ -10,7 +10,7 @@ It has eight songs, the characters who teach them, and a Songbook that keeps the
 ## Install
 
 Get it from the Browse page of the Triforge launcher and tick it in your profile. The package is also here:
-[`SongsOfHyrule-1.0.1.tfmod`](download/SongsOfHyrule-1.0.1.tfmod). It is made for the modding API of Triforge 1.0.7 (14.19).
+[`SongsOfHyrule-1.1.0.tfmod`](download/SongsOfHyrule-1.1.0.tfmod). It is made for the modding API of Triforge 1.0.7 (14.19).
 
 ## Play
 
@@ -18,11 +18,15 @@ Get it from the Browse page of the Triforge launcher and tick it in your profile
 - The directions and the four letter buttons are the notes D to D of G major. L lowers a note and R raises it. With the
   [Keybind Manager](https://github.com/Ficus117/TriforgeKeybinder) you can give them other keys and buttons, such as a controller's
   triggers; the flute and the songbook then show those, and L and R still work.
-- Play a song you know, and it takes its magic and does its work. Too little magic: nothing happens, and nothing is taken.
+- Play a song you know, and the flute screen and the songbook close: Link plays the song on his ocarina, then it takes its magic and does
+  its work. Meanwhile he stands still, the enemies too, and nothing hurts him. Start skips to what the song does.
+- Too little magic: nothing happens, and nothing is taken.
 - Select shows the songbook, and Start puts the flute away. On a phone, the menu button puts it away.
 - The songbook is also a page of the item menu: L and R turn the pages.
 
 Before the bird is free, the flute works as in the original game.
+
+![Link playing a song](Package/screenshots/06-link-plays.png)
 
 | Song | Notes | What it does | Magic |
 | --- | --- | --- | --- |
@@ -78,6 +82,10 @@ Finding them is part of the game, so stop here if you don't want to know.
 On Windows with the .NET 9 SDK: `dotnet build` (it asks where Triforge is), then `dotnet publish -p:PublishProfile=Triforge` makes
 the `.tfmod`. The notes in `Content/notes` are made by `tools/make_notes.py`, and the songs in
 `Content/songs` by `tools/make_passages.py`. The icon and the banner are drawn by `tools/make_art.py`.
+
+## Credits
+
+The ocarina in Link's hands, the notes that rise from it and how they move: [Beardmo](CREDITS.txt).
 
 ## License
 

@@ -37,6 +37,9 @@ internal sealed class Song
     /// <summary>How long its passage lasts, in seconds (Content/songs, tools/make_passages.py); 0: the game's own flute plays it.</summary>
     public double Passage { get; init; }
 
+    /// <summary>The frames from one beat of its passage to the next.</summary>
+    public int Beat { get; init; }
+
     /// <summary>It moves the sun: without a mod that makes time pass it is not in the game at all.</summary>
     public bool NeedsTime { get; init; }
 
@@ -84,6 +87,7 @@ internal static class Songs
         Key = "Healing",
         Magic = 64,
         Passage = 6.67,
+        Beat = 50,
         Notes = Of(Buttons.A, Buttons.Y, Buttons.Up, Buttons.B, Buttons.Up, Buttons.Left),
     };
 
@@ -94,6 +98,7 @@ internal static class Songs
         Key = "Fortitude",
         Magic = 64,
         Passage = 4.44,
+        Beat = 33,
         Notes = Of(Buttons.Down, Buttons.Down, Buttons.Up, Buttons.Up, Buttons.B, Buttons.Y),
     };
 
@@ -104,6 +109,7 @@ internal static class Songs
         Key = "Swiftfoot",
         Magic = 16,
         Passage = 3.48,
+        Beat = 26,
         Notes = Of(Buttons.Up, Buttons.B, Buttons.Up, Buttons.Y, Buttons.Up, Buttons.X),
     };
 
@@ -114,6 +120,7 @@ internal static class Songs
         Key = "Fairy",
         Magic = 64,
         Passage = 5.22,
+        Beat = 39,
         Obstacle = Fountains.WhyNot,
         Notes = Of(Buttons.X, Buttons.Y, Buttons.Up, Buttons.A, Buttons.B, Buttons.Right),
     };
@@ -125,6 +132,7 @@ internal static class Songs
         Key = "Sun",
         Magic = 16,
         Passage = 5.0,
+        Beat = 38,
         NeedsTime = true,
         Obstacle = PassingTime.WhyNot,
         Notes = Of(Buttons.Down, Buttons.Right, Buttons.B, Buttons.Up, Buttons.Y, Buttons.X),
@@ -137,6 +145,7 @@ internal static class Songs
         Key = "Moon",
         Magic = 16,
         Passage = 6.67,
+        Beat = 50,
         NeedsTime = true,
         Obstacle = PassingTime.WhyNot,
         Notes = Of(Buttons.X, Buttons.Y, Buttons.B, Buttons.Right, Buttons.Left, Buttons.Down),
@@ -149,6 +158,7 @@ internal static class Songs
         Key = "Time",    // (its first name was Song of Time: game files and Content/songs keep it)
         Magic = 32,
         Passage = 6.0,
+        Beat = 45,
         Obstacle = () => Past.WhyNot(),
         Notes = Of(Buttons.B, Buttons.Down, Buttons.R | Buttons.Left, Buttons.B, Buttons.Down, Buttons.R | Buttons.Left),
     };

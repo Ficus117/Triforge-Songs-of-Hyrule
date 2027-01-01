@@ -34,7 +34,8 @@ internal sealed class Refrain(FluteSound sound, SongEffects effects)
     public static void Prepare() => Game.Replay.KeptForRewind = Math.Max(Game.Replay.KeptForRewind, Kept);
 
     /// <summary>A frame of the game later.</summary>
-    public void Update()
+    /// <param name="waits">Link plays a song: no time played.</param>
+    public void Update(bool waits)
     {
         var m = Game.Memory;
         var place = (Game.World.IsIndoors, Game.World.IsIndoors ? m.dungeon_room_index : 0, (object)Game.World.ModWorld);
@@ -45,7 +46,7 @@ internal sealed class Refrain(FluteSound sound, SongEffects effects)
             return;
         }
         if (_past.Count == Kept) _past.RemoveAt(0);
-        bool played = Game.World.IsPlaying && !Game.Cutscenes.IsRunning;
+        bool played = !waits && Game.World.IsPlaying && !Game.Cutscenes.IsRunning;
         _past.Add(new Moment(played, played && m.link_player_handler_state == 0 && m.link_auxiliary_state == 0, effects.Now()));
     }
 
